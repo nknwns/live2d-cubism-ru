@@ -1,0 +1,502 @@
+File	Файл
+Edit	Правка
+Show	Вид
+Help	Справка
+Window	Окно
+Tools	Инструменты
+Tool Details	Настройки инструмента
+Inspector	Инспектор
+Project	Проект
+Part	Часть
+Parts	Части
+History	История
+Parameter	Параметр
+Parameters	Параметры
+Modeling	Моделирование
+Animation	Анимация
+Form Animation	Анимация формы
+Form Animation(Local)	Анимация формы (локальная)
+Form Animation View	Окно анимации формы
+Animation View	Окно анимации
+Modeling View	Окно моделирования
+Timeline	Шкала времени
+Graph Editor	Редактор кривых
+Scene	Сцена
+New	Создать
+Open	Открыть
+Save	Сохранить
+Save as	Сохранить как
+Save All	Сохранить всё
+Close	Закрыть
+Close all	Закрыть всё
+Exit	Выход
+Undo	Отменить
+Redo	Повторить
+Cut	Вырезать
+Copy	Копировать
+Paste	Вставить
+Delete	Удалить
+Clear	Очистить
+Rename	Переименовать
+Select All	Выделить всё
+Deselect	Снять выделение
+Select	Выбрать
+Selection	Выделение
+Cancel	Отмена
+Apply	Применить
+Create	Создать
+Add	Добавить
+Remove	Удалить
+Reset	Сбросить
+Restore	Восстановить
+OK	ОК
+Yes	Да
+No	Нет
+Done	Готово
+Finish	Завершить
+Next	Далее
+Back	Назад
+On	Вкл.
+Off	Выкл.
+Continue	Продолжить
+Import	Импорт
+Export	Экспорт
+Open Recent File	Открыть недавний файл
+Recent Files	Недавние файлы
+Export Image/Video	Экспорт изображения или видео
+Export For Runtime	Экспорт для SDK
+Export Model Data (moc3)	Экспорт данных модели (moc3)
+Environment Settings	Настройки редактора
+Shortcut Settings	Горячие клавиши
+Default Settings	Настройки по умолчанию
+Settings	Настройки
+Language	Язык
+English	English
+Japanese	日本語
+Korean	한국어
+Chinese	中文
+Color Theme	Цветовая тема
+Light	Светлая
+Dark	Тёмная
+Show/Hide	Показать или скрыть
+Show/Hide Palette	Показать или скрыть панель
+Hide Palette	Скрыть панель
+Show Palette	Показать панель
+Palette	Панель
+Switch workspace	Переключить рабочее пространство
+New Scene	Новая сцена
+Duplicate Tab	Дублировать вкладку
+Add Tab	Добавить вкладку
+Close Tab	Закрыть вкладку
+Deformer	Деформатор
+Deformers	Деформаторы
+Warp Deformer	Деформатор сетки
+Rotation Deformer	Деформатор вращения
+Create Warp Deformer	Создать деформатор сетки
+Create Rotation Deformer	Создать деформатор вращения
+Rotation Deformer Creation Tool	Создание деформатора вращения
+Warp Deformer Shaping Brush	Кисть правки деформатора сетки
+Change Parent Deformer	Сменить родительский деформатор
+Parent Deformer	Родительский деформатор
+Lock Deformer	Заблокировать деформатор
+Lock all Deformers	Заблокировать все деформаторы
+Deform Path	Контур деформации
+Deform Path edit	Правка контура деформации
+Deform Path width	Ширина контура деформации
+Deform Path hardness	Жёсткость контура деформации
+Show Deform Path	Показать контур деформации
+Edit Form	Правка формы
+Copy Form	Копировать форму
+Paste Form	Вставить форму
+Paste Form Special	Специальная вставка формы
+Paste Inverted Form	Вставить зеркальную форму
+Lock Default Form	Заблокировать исходную форму
+Revert to Original	Восстановить исходную форму
+Form	Форма
+Default Form	Исходная форма
+Keyform	Ключевая форма
+Keyforms	Ключевые формы
+Edit Keyform	Редактировать ключевую форму
+Edit Keyform Grid	Редактировать сетку ключевых форм
+Add Single Keyform	Добавить одну ключевую форму
+Add 2 Keyforms	Добавить две ключевые формы
+Add 3 Keyforms	Добавить три ключевые формы
+Add 2 Keys	Добавить два ключа
+Add 3 Keys	Добавить три ключа
+Delete Keyform	Удалить ключевую форму
+Delete Keyforms	Удалить ключевые формы
+Keyframe	Ключевой кадр
+Keyframes	Ключевые кадры
+Insert Keyframe	Вставить ключевой кадр
+Add Keyframe	Добавить ключевой кадр
+Copy Keyframe	Копировать ключевой кадр
+Copy Keyframes	Копировать ключевые кадры
+Cut Keyframe	Вырезать ключевой кадр
+Cut Keyframes	Вырезать ключевые кадры
+Paste Keyframe	Вставить ключевой кадр
+Paste Keyframes	Вставить ключевые кадры
+Delete Keyframe	Удалить ключевой кадр
+Delete Keyframes	Удалить ключевые кадры
+Edit Keyframes	Редактировать ключевые кадры
+Reverse Keyframes	Обратить порядок ключевых кадров
+Translate Keyframe	Сместить ключевой кадр
+Previous Keyframe	Предыдущий ключевой кадр
+Next Keyframe	Следующий ключевой кадр
+Frame	Кадр
+FPS	Кадр/с
+Play	Воспроизвести
+Pause	Пауза
+Stop	Остановить
+Loop	Зациклить
+Interpolation	Интерполяция
+Linear	Линейная
+Step	Ступенчатая
+Smooth	Плавная
+Track	Дорожка
+Model Track	Дорожка модели
+Audio Track	Звуковая дорожка
+Opacity	Непрозрачность
+Color	Цвет
+Multiply Color	Цвет умножения
+Screen Color	Цвет осветления
+Draw Order	Порядок отрисовки
+Blend Mode	Режим наложения
+Normal	Обычный
+Multiply	Умножение
+Additive	Сложение
+Overlay	Перекрытие
+Screen	Экран
+Offscreen drawing	Внеэкранная отрисовка
+Clipping	Маскирование
+Clipping Mask	Маска отсечения
+Clipping ID	ID маски отсечения
+Inverted Mask	Инвертированная маска
+Mesh	Сетка
+Mesh Edit	Редактирование сетки
+Mesh Edit mode	Режим редактирования сетки
+Manual Mesh Edit	Ручное редактирование сетки
+Finish Mesh editing	Завершить редактирование сетки
+Automatic Mesh Generation	Автогенерация сетки
+Auto generate Mesh	Создать сетку автоматически
+Reset Mesh	Сбросить сетку
+Vertex	Вершина
+Vertices	Вершины
+Edge	Ребро
+Edges	Рёбра
+Point	Точка
+Control Point	Управляющая точка
+Control Point edit	Редактировать управляющие точки
+Selection/Editing tool	Выделение и правка
+Selection/edit tool	Выделение и правка
+Arrow tool	Инструмент «Стрелка»
+Select Tool	Выделение
+Move Tool	Перемещение
+Zoom Tool	Масштабирование
+Lasso Tool	Лассо
+Brush Selection tool	Кисть выделения
+Pen Tool	Перо
+Eraser Tool	Ластик
+Eyedropper Tool	Пипетка
+Add Point Tool	Добавление точек
+Delete Point/Edge Tool	Удаление точек и рёбер
+Deform Brush Tool	Кисть деформации
+Expansion Brush	Кисть расширения
+Brush	Кисть
+Brush Size	Размер кисти
+Brush Shape	Форма кисти
+Hardness	Жёсткость
+Pressure	Нажим
+Grow	Расширить
+Shrink	Сжать
+Symmetry	Симметрия
+Mirroring	Зеркальное отражение
+Flip Horizontally	Отразить по горизонтали
+Flip Vertically	Отразить по вертикали
+Edit Level	Уровень правки
+Level 1 (refine)	Уровень 1 (точный)
+Level 2 (normal)	Уровень 2 (обычный)
+Level 3 (rough)	Уровень 3 (грубый)
+Texture Atlas	Атлас текстур
+Edit Texture Atlas	Редактировать атлас текстур
+Show Atlas	Показать атлас
+New Texture Atlas	Новый атлас текстур
+Source Image	Исходное изображение
+Model Image	Изображение модели
+Canvas	Холст
+Canvas Size	Размер холста
+Set Background Color	Задать цвет фона
+Canvas Background color	Цвет фона холста
+Grid	Сетка направляющих
+Grid spacing (px)	Шаг сетки (пкс)
+Guide	Направляющая
+Guides	Направляющие
+Scale	Масштаб
+Rotation	Вращение
+Width	Ширина
+Height	Высота
+Size	Размер
+Name	Имя
+Position	Положение
+Zoom In	Приблизить
+Zoom Out	Отдалить
+Fullscreen	Полноэкранный режим
+Glue	Glue
+Edit Glue	Настроить Glue
+Glue Weight	Вес привязки Glue
+Glue On/Off	Включить или выключить Glue
+Switch Glue on/off	Включить или выключить Glue
+Glue Vertices	Связать вершины через Glue
+Glue / bind the selected vertices	Связать выделенные вершины через Glue
+Unglue / unbind the selected vertices	Разъединить выделенные вершины
+Skinning	Skinning
+Blend Shape	Blend Shape
+Limit Settings for Blend Shape Weights	Ограничения весов Blend Shape
+Motion-sync	Motion-sync
+Physics	Физика
+Physics Settings	Настройки физики
+Apply Physics	Применить физику
+Bake Animation from Physics	Запечь физику в анимацию
+Bake Animation from Motion-sync	Запечь Motion-sync в анимацию
+Physics preset	Пресет физики
+Edit Physics Group	Редактировать группу физики
+Input	Вход
+Output	Выход
+Weight	Вес
+Auto Blink	Автоморгание
+Automatic Eye-Blinking	Автоматическое моргание
+Lip Sync	Синхронизация губ
+Idle Motion	Анимация покоя
+Apply Expression	Применить выражение
+Expression	Выражение
+Track cursor	Следить за курсором
+Auto connect	Соединять автоматически
+Mesh reconstruction	Перестроение сетки
+Protect Edge exterior	Защищать внешний контур
+Free Transform	Свободное трансформирование
+Parameter Controller Tool	Контроллер параметров
+Switch to Last Used Tool	Переключиться на предыдущий инструмент
+Tool Details: Deform Path edit	Настройки инструмента • Правка контура деформации
+Tool Details: Edit Glue	Настройки инструмента • Glue
+Tool Details: ArtPath Tools	Настройки инструмента • ArtPath
+Tool Details: Mesh Edit mode	Настройки инструмента • Редактирование сетки
+Subtools	Дополнительные инструменты
+License	Лицензия
+Deactivate License	Деактивировать лицензию
+Compatibility	Совместимость
+Error	Ошибка
+Warning	Предупреждение
+Information	Информация
+Rendering settings	Настройки отрисовки
+Core settings	Настройки ядра
+Parameter settings	Настройки параметров
+Change background color	Изменить цвет фона
+Display Quality	Качество отображения
+Copy Parameters	Копировать параметры
+Paste Parameters	Вставить параметры
+Selection of Target Deformers	Выбор целевых деформаторов
+Generate Face Deformer	Создать деформатор лица
+Auto Generation of Face Deformer	Автосоздание деформатора лица
+Auto Generation of Deformer	Автосоздание деформаторов
+Remove ArtMesh	Удалить ArtMesh
+Select ArtMesh	Выбрать ArtMesh
+Create ArtMesh	Создать ArtMesh
+Lock ArtMesh	Заблокировать ArtMesh
+ArtPath Brush	Кисть ArtPath
+ArtPath Tools	Инструменты ArtPath
+New Brush	Новая кисть
+Import Brush	Импорт кисти
+Export Brush	Экспорт кисти
+Temporary deform tool	Временная деформация
+Consider child keyforms	Учитывать ключевые формы дочерних объектов
+Synthesize corners	Синтезировать угловые формы
+Part(s)	Части
+Workspace	Рабочее пространство
+File name	Имя файла
+Folder	Папка
+Overwrite	Перезаписать
+Lossless	Без потерь
+Transparency	Прозрачность
+White	Белый
+Black	Чёрный
+Blue	Синий
+Red	Красный
+Green	Зелёный
+None	Нет
+Default	По умолчанию
+Custom	Пользовательский
+All	Все
+Selected Object	Выбранный объект
+Selected Objects	Выбранные объекты
+Edit Level:	Уровень правки:
+Edit Level 1 (refine)	Уровень 1 (точный)
+Edit Level 2 (normal)	Уровень 2 (обычный)
+Edit Level 3 (rough)	Уровень 3 (грубый)
+New view	Новый вид
+Open Scene	Открыть сцену
+Show Canvas Window	Показать окно холста
+Show Bone	Показать кости
+Select Layer	Выбрать слой
+Delete Key	Удалить ключ
+Delete all keys	Удалить все ключи
+Parameter Value	Значение параметра
+Parameter ID	ID параметра
+Parameter Controller	Контроллер параметров
+Change Parameter	Изменить параметр
+Parameter edit	Правка параметра
+Parameter sorting	Сортировка параметров
+New Parameter	Новый параметр
+Delete Parameter	Удалить параметр
+Create Parameter	Создать параметр
+Create new parameter	Создать параметр
+Create folder	Создать папку
+Create new folder	Создать папку
+New Part	Новая часть
+Create new part	Создать часть
+Delete Control Point	Удалить управляющую точку
+Delete Vertex	Удалить вершину
+Show Model Image	Показать изображение модели
+Show Model Images	Показать изображения модели
+Show all	Показать всё
+Delete all	Удалить всё
+Select Object	Выбрать объект
+Select Child Objects	Выбрать дочерние объекты
+Create new group	Создать группу
+Select a model	Выбрать модель
+Select an audio clip	Выбрать звуковой клип
+Playback speed	Скорость воспроизведения
+Work area	Рабочий диапазон
+Open document	Открыть документ
+Export motion file	Экспорт файла движения
+Export Physics settings	Экспорт настроек физики
+Delete Physics Settings	Удалить настройки физики
+Close all tabs except the current one	Закрыть все вкладки, кроме текущей
+Copy selected scene	Копировать выбранную сцену
+Create new scene	Создать сцену
+Create a new scene	Создать сцену
+Delete selected scenes	Удалить выбранные сцены
+Delete selected element	Удалить выбранный элемент
+Select scene to delete	Выбрать сцену для удаления
+Show palette menu	Показать меню панели
+Show only the parameters active for selected objects	Показывать только параметры выбранных объектов
+Reset to default values	Восстановить значения по умолчанию
+Restore Default Values	Восстановить значения по умолчанию
+Reset All	Сбросить всё
+Reset Current Layout	Сбросить текущую раскладку
+Reset Dialog Size and Position	Сбросить размер и положение диалоговых окон
+Reset Zoom	Сбросить масштаб
+File operation options	Настройки работы с файлами
+Show Recent Files with Full Paths	Показывать полный путь к недавним файлам
+Show update information during startup	Показывать сведения об обновлениях при запуске
+Workspace Settings	Настройки рабочего пространства
+Delete source image	Удалить исходное изображение
+Delete unused model images	Удалить неиспользуемые изображения модели
+Delete model images	Удалить изображения модели
+Delete unused layers	Удалить неиспользуемые слои
+Delete empty groups	Удалить пустые группы
+Delete Empty Layer Group	Удалить пустую группу слоёв
+Delete Empty Parameters	Удалить пустые параметры
+Delete empty parameter groups	Удалить пустые группы параметров
+Delete empty parts	Удалить пустые части
+Delete group	Удалить группу
+Delete path	Удалить контур
+Texture Output Settings	Настройки экспорта текстур
+Delete Texture	Удалить текстуру
+Change Texture Name	Изменить имя текстуры
+Change texture size	Изменить размер текстуры
+New Texture Settings	Настройки новой текстуры
+Initialize Texture Atlas	Инициализировать атлас текстур
+Brush hasn't been selected	Кисть не выбрана
+Change Brush	Выбрать другую кисть
+Reset Brush to Default	Сбросить настройки кисти
+Open ArtPath Brush Settings Dialog	Открыть настройки кисти ArtPath
+Brush update	Обновление кисти
+Change Hardness	Изменить жёсткость
+Change angle	Изменить угол
+Change size	Изменить размер
+Drawing In Progress	Отрисовка…
+Right Align	Выровнять по правому краю
+Left Align	Выровнять по левому краю
+Center Align	Выровнять по центру
+Blur Width	Радиус размытия
+Load Color	Загрузить цвет
+Refine Search	Уточнить поиск
+Serial Key	Лицензионный ключ
+License Agreement	Лицензионное соглашение
+Confirm	Подтвердить
+About	О программе
+Open the Help	Открыть справку
+Open in Explorer	Открыть в Проводнике
+Open File Location	Открыть папку файла
+Open Auto Backup Folder	Открыть папку резервных копий
+Open the save location for settings	Открыть папку настроек
+Open Save Location After Saving or Exporting	Открывать папку после сохранения или экспорта
+File load interrupted	Открытие файла прервано
+File path isn't set	Путь к файлу не задан
+Select file	Выбрать файл
+Create with specified size	Создать с заданным размером
+Create from PSD file	Создать из файла PSD
+Open Home	Открыть главную страницу
+Close Home when file is opened	Закрывать главную страницу при открытии файла
+Delete from recent files	Убрать из недавних файлов
+Delete from favorites	Убрать из избранного
+Favorites	Избранное
+Recent	Недавние
+Home	Главная
+Parameter mapping	Привязка параметров
+Parameter repeat	Повтор параметра
+Parameter state	Состояние параметра
+Parameter Group	Группа параметров
+Parameter Group Settings	Настройки группы параметров
+Parameter Shortcuts	Горячие клавиши параметров
+Parameter Bookmarks	Закладки параметров
+Default Form	Исходная форма
+Select Default Key	Выбрать ключ по умолчанию
+Select First Key	Выбрать первый ключ
+Select Last Key	Выбрать последний ключ
+Select Next Key	Выбрать следующий ключ
+Select Previous Key	Выбрать предыдущий ключ
+Copy Parameter Value	Копировать значение параметра
+Paste Parameter Value	Вставить значение параметра
+Copy ID	Копировать ID
+Copy Name	Копировать имя
+Select Clipping Mask	Выбрать маску отсечения
+Import Model's Parameters	Импорт параметров модели
+All Model Images	Все изображения модели
+Export Preset	Экспорт пресета
+Duplicate Preset	Дублировать пресет
+Duplicate Track	Дублировать дорожку
+Show track name	Показать имя дорожки
+Show Frame Rate	Показать частоту кадров
+Keyframe Insertion Method	Способ вставки ключевых кадров
+Keyframe only	Только ключевые кадры
+Previous frame	Предыдущий кадр
+Next frame	Следующий кадр
+Output Size	Размер на выходе
+Output Maximum	Максимальное значение на выходе
+Color group	Группа цветов
+Horizontal	По горизонтали
+Vertical	По вертикали
+Rotate Right	Повернуть вправо
+Rotate Left	Повернуть влево
+Upper Limit	Верхний предел
+Lower Limit	Нижний предел
+Opacity (%)	Непрозрачность (%)
+Font Name	Название шрифта
+Input Value	Входное значение
+Output Value	Выходное значение
+Model	Модель
+Image	Изображение
+Video	Видео
+Audio	Звук
+Speed	Скорость
+Angle	Угол
+Degree	Градус
+Yellow	Жёлтый
+Category	Категория
+Type	Тип
+Console	Консоль
+Default brush	Кисть по умолчанию
+Physics calculation	Расчёт физики
+Export Motion-sync Settings	Экспорт настроек Motion-sync
+Sample Rate	Частота дискретизации
+Shy	Скрываемая дорожка

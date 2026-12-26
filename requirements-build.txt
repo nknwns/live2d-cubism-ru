@@ -1,0 +1,5 @@
+pyinstaller==6.19.0
+ctranslate2==4.9.5
+sentencepiece==0.2.3
+numpy==2.4.6
+PyYAML==6.0.5

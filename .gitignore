@@ -1,0 +1,12 @@
+/.venv/
+/build/
+/dist/
+/release/
+/private/
+__pycache__/
+*.py[cod]
+*.jar
+*.log
+*.exe
+*.lnk
+/localizer/generated/

@@ -1,0 +1,54 @@
+name: Build Windows release
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing version tag, for example v1.1.0
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-2025
+    permissions:
+      contents: write
+    env:
+      RELEASE_TAG: ${{ inputs.tag }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate release tag and update workflow
+        shell: pwsh
+        run: |
+          if ($env:RELEASE_TAG -notmatch '^v\d+\.\d+\.\d+$') { throw 'Expected a tag such as v1.1.0' }
+          $env:PYTHONPATH = Join-Path $PWD 'localizer'
+          python -m unittest discover -s tests -v
+      - name: Install build dependencies
+        shell: pwsh
+        run: |
+          python -m pip install -r requirements-build.txt
+          $setup = Join-Path $env:RUNNER_TEMP 'inno-6.7.1.exe'
+          Invoke-WebRequest 'https://github.com/jrsoftware/issrc/releases/download/is-6_7_1/innosetup-6.7.1.exe' -OutFile $setup
+          if ((Get-FileHash $setup).Hash -ne '4d11e8050b6185e0d49bd9e8cc661a7a59f44959a621d31d11033124c4e8a7b0') { throw 'Inno Setup checksum mismatch' }
+          $process = Start-Process $setup -ArgumentList '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CURRENTUSER' -WindowStyle Hidden -PassThru -Wait
+          if ($process.ExitCode -ne 0) { throw 'Inno Setup install failed' }
+      - name: Build installer
+        shell: pwsh
+        run: |
+          $compiler = Join-Path $env:LOCALAPPDATA 'Programs\Inno Setup 6\ISCC.exe'
+          .\scripts\build.ps1 -Version ($env:RELEASE_TAG.Substring(1)) -InnoCompiler $compiler
+      - name: Create draft release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = $env:RELEASE_TAG.Substring(1)
+          gh release create $env:RELEASE_TAG "release/Live2D-Cubism-RU-$version-win-x64.exe" release/SHA256SUMS.txt --draft --verify-tag --title "Live2D Cubism RU $version" --generate-notes
