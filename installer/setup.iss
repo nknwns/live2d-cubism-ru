@@ -38,6 +38,7 @@ Source: "..\THIRD-PARTY.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\CubismRussian.exe"; WorkingDir: "{app}"
+Name: "{group}\Live2D Cubism — English"; Filename: "{app}\CubismRussian.exe"; Parameters: "launch --english"; WorkingDir: "{app}"
 Name: "{userdesktop}\{#AppName}"; Filename: "{app}\CubismRussian.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]

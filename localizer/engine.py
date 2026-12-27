@@ -71,6 +71,15 @@ def glossary():
     return result
 
 
+def contextual_terms():
+    rules = {}
+    for line in (TERMS_DIR / "context.tsv").read_text(encoding="utf-8-sig").splitlines():
+        if line and not line.startswith("#"):
+            key, source, target = line.split("\t")
+            rules[key, source] = target or source
+    return rules
+
+
 def bundles(jar):
     with ZipFile(jar) as archive:
         return {
@@ -197,10 +206,14 @@ def synchronize(jar, memory_path, queue_path=None, model=None, seed_overlay=None
     )
     entries = [(key, value) for _, _, key, value in rows(resources) if key and trackable(value)]
     terms = glossary()
+    context = contextual_terms()
     missing = set()
     for key, source in entries:
         source_hash = digest(source)
-        if source.strip().casefold() in terms or previous.get(key, {}).get("source_hash") == source_hash:
+        if (
+            (key.split(":")[1], source.strip()) in context or source.strip().casefold() in terms
+            or previous.get(key, {}).get("source_hash") == source_hash
+        ):
             continue
         if (key in seed and seed[key] != source) or (
             key in reviewed and reviewed[key].get("source_hash") == source_hash
@@ -220,11 +233,15 @@ def synchronize(jar, memory_path, queue_path=None, model=None, seed_overlay=None
         fingerprint = digest(source)
         old = previous.get(key, {})
         review = reviewed.get(key, {})
+        contextual = context.get((key.split(":")[1], source.strip()))
         translated = terms.get(source.strip().casefold())
         if key in reviewed and review.get("source_hash") == fingerprint and review.get("target", "").strip():
             target, origin = review["target"], "reviewed"
             if not preserves_format(source, target):
                 raise ValueError(f"В проверенном переводе нарушен формат строки {key}.")
+        elif contextual is not None:
+            left, _, right = bounded_text(source)
+            target, origin = left + contextual + right, "context"
         elif key in seed and seed[key] != source and preserves_format(source, seed[key]):
             target, origin = seed[key], "imported"
         elif old.get("source_hash") == fingerprint and old.get("origin") in {"reviewed", "imported"}:

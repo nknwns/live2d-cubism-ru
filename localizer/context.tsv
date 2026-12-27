@@ -1,0 +1,59 @@
+# ID	English source	Russian label (repeat English verbatim to preserve a standard name)
+CUB3-1317	Shaking influence	Сила раскачивания
+CUB3-2094	Select the parameters for batch reflection.	Выберите параметры, ключи которых нужно инвертировать.
+CUB3-2096	Batch Reflect	Массовая инверсия ключей
+CUB3-2182	Bulk setting of model objects	Массовая настройка объектов модели
+CUB3-2183	Bulk setting of model parameters	Массовая настройка параметров модели
+CUB3-2226	Bulk Setting	Массовая настройка
+CUB3-2228	Bulk Set Draw Order	Массовая настройка порядка отрисовки
+CUB3-2714	Batch convert fade times	Изменить время плавных переходов сразу для нескольких анимаций
+CUB3-2715	Batch convert override fade times	Изменить переопределённое время плавных переходов сразу для нескольких анимаций
+CUB3-4159	Bulk Change Draw Order of ArtMeshes	Изменить порядок отрисовки нескольких ArtMesh
+CUB3-4176	Exclude Frame Step When Bulk Inserting Keyframes	Не учитывать шаг кадров при массовой вставке ключевых кадров
+CUB3-2075	Blend mode	Режим наложения
+CUB3-4254	Color Blend	Наложение цвета
+CUBI-1089	Alpha Blend	Наложение по альфа-каналу
+COR3-0043	Overlay	Overlay
+COR3-0044	Screen	Screen
+CUB3-1786	Additive Mode	Additive Mode
+CUB3-1787	Multiply Mode	Multiply Mode
+CUB3-4223	Over	Over
+CUB3-4224	Atop	Atop
+CUB3-4225	Out	Out
+CUB3-4226	Conjoint	Conjoint
+CUB3-4227	Disjoint	Disjoint
+CUB3-4230	Add (Glow)	Add (Glow)
+CUB3-4231	Add (Before 5.3)	Add (Before 5.3)
+CUB3-4232	Multiply (Before 5.3)	Multiply (Before 5.3)
+CUB3-4345	Add	Add
+CUB3-4346	Multiply	Multiply
+CUBI-0898	Normal	Normal
+CUBI-0899	Add	Add
+CUBI-0900	Multiply	Multiply
+DESI-0177	Multiply	Multiply
+DESI-0178	Normal	Normal
+DESI-0179	Overlay	Overlay
+DESI-0180	Screen	Screen
+COR3-0356	Color burn	Color burn
+COR3-0357	Color dodge	Color dodge
+COR3-0358	Darken	Darken
+COR3-0359	Darker color	Darker color
+COR3-0360	Difference	Difference
+COR3-0361	Dissolve	Dissolve
+COR3-0362	Division	Division
+COR3-0363	Exclusion	Exclusion
+COR3-0364	Hard light	Hard light
+COR3-0365	Threshold / Normal	Threshold / Normal
+COR3-0366	Hue	Hue
+COR3-0367	Lighten	Lighten
+COR3-0368	Lighter color	Lighter color
+COR3-0369	Linear burn	Linear burn
+COR3-0370	Linear light	Linear light
+COR3-0371	Luminosity	Luminosity
+COR3-0372	Transparent	Transparent
+COR3-0373	Pin light	Pin light
+COR3-0374	Saturation	Saturation
+COR3-0375	Soft light	Soft light
+COR3-0376	Subtraction	Subtraction
+COR3-0377	Vivid light	Vivid light
+CUBI-0513	Color	Color

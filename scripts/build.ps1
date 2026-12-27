@@ -30,12 +30,16 @@ foreach ($item in $manifest) {
 
 Push-Location $root
 try {
+    & $Python 'scripts/build_agent.py'
+    if ($LASTEXITCODE -ne 0) { throw 'Java reference agent build failed' }
     $pyInstallerArgs = @(
         '-m', 'PyInstaller', '--noconfirm', '--clean', '--onedir', '--windowed',
         '--name', 'CubismRussian', '--workpath', 'build\pyinstaller', '--specpath', 'build',
         '--collect-all', 'ctranslate2', '--collect-all', 'sentencepiece',
         '--copy-metadata', 'pyinstaller', '--copy-metadata', 'numpy', '--copy-metadata', 'PyYAML',
-        '--add-data', "$root/localizer/glossary.tsv:.", '--add-data', "$root/localizer/compatibility.json:.", 'localizer/app.py'
+        '--add-data', "$root/localizer/glossary.tsv:.", '--add-data', "$root/localizer/context.tsv:.",
+        '--add-data', "$root/localizer/compatibility.json:.", '--add-data', "$root/build/reference-agent.jar:.",
+        'localizer/app.py'
     )
     & $Python @pyInstallerArgs
     if ($LASTEXITCODE -ne 0) { throw 'PyInstaller failed' }

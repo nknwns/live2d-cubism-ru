@@ -18,6 +18,9 @@ STATUS = STATE / "installation.json"
 MEMORY = STATE / "memory.json"
 GAME_JAR = Path("app/lib/Live2D_Cubism.jar")
 JAVA = Path("app/jre/bin/javaw.exe")
+REFERENCE_AGENT = (
+    BUNDLE if getattr(sys, "frozen", False) else BUNDLE.parent / "build"
+) / "reference-agent.jar"
 
 
 def inspect_editor(root, supported_only=True):
@@ -61,18 +64,26 @@ def install(editor):
     write_json(STATUS, {"editor": str(root), "jar": fingerprint, "overlay": overlay.name})
 
 
-def launch(document):
+def launch(document, english=False):
     state = read_json(STATUS, {})
     if not state:
         raise ValueError("Сначала установите русификатор.")
     root, _, classpath, natives = inspect_editor(Path(state["editor"]))
-    if state["jar"] != file_digest(root / GAME_JAR):
-        raise ValueError("Файлы Cubism изменились. Переустановите подходящую версию русификатора.")
-    overlay = STATE / Path(state["overlay"]).name
-    if not overlay.is_file():
-        raise ValueError("Языковой пакет отсутствует. Запустите установщик повторно.")
+    reference = []
+    if not english:
+        original = root / GAME_JAR
+        if state["jar"] != file_digest(original):
+            raise ValueError("Файлы Cubism изменились. Переустановите подходящую версию русификатора.")
+        overlay = STATE / Path(state["overlay"]).name
+        if not overlay.is_file() or not REFERENCE_AGENT.is_file():
+            raise ValueError("Файлы русификатора отсутствуют. Запустите установщик повторно.")
+        classpath.insert(0, str(overlay))
+        reference = [
+            f"-javaagent:{REFERENCE_AGENT}", f"-Dcubismru.original={original}",
+            f"-Dcubismru.overlay={overlay}",
+        ]
     command = [
-        str(root / JAVA), "-classpath", ";".join([str(overlay), *classpath]),
+        str(root / JAVA), *reference, "-classpath", ";".join(classpath),
         "-Djava.library.path=" + ";".join(natives), "-Djogamp.gluegen.UseTempJarCache=false",
         "-Dsun.java2d.d3d=false", "-Duser.language=en", "-XX:MaxRAMPercentage=100",
         "-Djava.locale.providers=COMPAT,SPI", "com.live2d.cubism.CECubismEditorApp",
@@ -91,6 +102,7 @@ def main():
     installer.add_argument("editor", type=Path)
     launcher = commands.add_parser("launch")
     launcher.add_argument("document", nargs="?", type=Path)
+    launcher.add_argument("--english", action="store_true")
     sync = commands.add_parser("sync")
     sync.add_argument("--editor", required=True, type=Path)
     sync.add_argument("--memory", required=True, type=Path)
@@ -104,7 +116,7 @@ def main():
     if action == "install":
         install(args.editor)
     elif action == "launch":
-        launch(getattr(args, "document", None))
+        launch(getattr(args, "document", None), getattr(args, "english", False))
     else:
         root, version, _, _ = inspect_editor(args.editor, supported_only=False)
         if args.seed_overlay and version != "5.3.05":

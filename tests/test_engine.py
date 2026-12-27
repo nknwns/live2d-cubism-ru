@@ -53,6 +53,16 @@ class LocaleUpdates(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "формат"):
             synchronize(self.jar, self.memory, self.pending, reviews=self.pending)
 
+    def test_context_corrects_existing_translation_without_changing_other_add_buttons(self):
+        self.snapshot("CUB3-1317=Shaking influence\nCUB3-4345=Add\nCUB3-100=Add\n")
+        seed = self.jar.with_name("old-locale.jar")
+        with ZipFile(seed, "w") as archive:
+            archive.writestr(EDITOR, "CUB3-1317=Потрясающий\nCUB3-4345=Добавить\nCUB3-100=Добавить\n")
+        memory, _ = synchronize(self.jar, self.memory, seed_overlay=seed)
+        self.assertEqual(memory[f"{EDITOR}:CUB3-1317:1"]["target"], "Сила раскачивания")
+        self.assertEqual(memory[f"{EDITOR}:CUB3-4345:1"]["target"], "Add")
+        self.assertEqual(memory[f"{EDITOR}:CUB3-100:1"]["target"], "Добавить")
+
     def test_overlay_preserves_duplicate_keys_and_resource_boundaries(self):
         self.snapshot("# example\r\nCUB3-101=File\r\nCUB3-101=Window\r\n")
         memory, _ = synchronize(self.jar, self.memory)
