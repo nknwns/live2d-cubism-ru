@@ -10,7 +10,7 @@
 - `localizer/context.tsv` хранит точечные правки по идентификатору и проверенному английскому тексту. Такие правки применяются и к уже установленному переводу. Одинаковые английский и целевой столбцы сохраняют оригинал.
 - `agent/ReferenceAgent.java` показывает английский оригинал через Swing. Он читает пары строк из локальных архивов, рисует предпросмотр отдельным слоем и использует публичные API Swing.
 - `localizer/compatibility.json` перечисляет версии редактора, проверенные в GUI.
-- `installer/setup.iss` создаёт установщик и проверяет выбранную папку.
+- `installer/setup.iss` создаёт установщик. В `installer/detect.iss` поиск начинается со значения `Install_Dir` в ключе `Software\Live2D\Live2D Cubism`. Сверяйте версию по файлам редактора, продолжайте поиск после несовместимой версии и не подставляйте вымышленный путь.
 - `scripts/build.ps1` собирает EXE, проверяет файлы модели и пишет контрольную сумму релиза.
 - `.github/workflows/release.yml` собирает выбранный тег и создаёт черновик релиза.
 
@@ -45,10 +45,12 @@ python localizer/app.py sync --editor 'C:\Program Files\Live2D Cubism 5.3' --mem
 python -m pip install -r requirements-build.txt
 $env:PYTHONPATH = Join-Path $PWD 'localizer'
 python -m unittest discover -s tests -v
-.\scripts\build.ps1 -Version 1.1.0 -InnoCompiler "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+.\scripts\build.ps1 -Version 1.1.1 -InnoCompiler "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
 ```
 
 Сборка скачивает модель фиксированной ревизии и сверяет контрольные суммы. `-ModelSource` позволяет взять уже скачанную модель. Установщик и `SHA256SUMS.txt` появятся в `release\`.
+
+Для проверки поиска скомпилируйте `tests/detect.iss` в Inno Setup и запустите `build\TestDetect.exe /VERYSILENT /SUPPRESSMSGBOXES /LOG="detect-test.log"`. Проверьте код выхода 0, шесть записей PASS и строку Actual detection. Тест использует временные папки и отдельный временный ключ HKCU.
 
 Проверьте свежую установку, повторную установку, ярлыки обоих языков и удаление. В русском интерфейсе подержите курсор над известной подписью три секунды и переключите предпросмотр сочетанием Ctrl+Alt+F9 дважды. Проверьте, что при включённом предпросмотре кнопка по-прежнему выполняет действие. Для проверки неподдерживаемой версии выберите её папку и убедитесь, что мастер сообщает об ограничении. Сверьте хеш исходного JAR до и после установки.
 
