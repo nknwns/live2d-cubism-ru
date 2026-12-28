@@ -57,3 +57,14 @@ COR3-0375	Soft light	Soft light
 COR3-0376	Subtraction	Subtraction
 COR3-0377	Vivid light	Vivid light
 CUBI-0513	Color	Color
+CUB3-0253	Select Layer	Выделить слой
+CUB3-0540	Select Object	Выделить объект
+CUB3-0568	Select ArtMesh	Выделить ArtMesh
+CUB3-1390	Select child objects	Выделить дочерние объекты
+CUB3-2192	Select First Key	Выделить первый ключ
+CUB3-2193	Select Next Key	Выделить следующий ключ
+CUB3-2194	Select Previous Key	Выделить предыдущий ключ
+CUB3-2195	Select Last Key	Выделить последний ключ
+CUB3-2196	Select Default Key	Выделить ключ по умолчанию
+CUB3-3381	Select Clipping Mask	Выделить маску отсечения
+CUBI-0712	Select	Выделить

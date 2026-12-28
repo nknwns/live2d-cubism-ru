@@ -40,7 +40,7 @@ Clear	Очистить
 Rename	Переименовать
 Select All	Выделить всё
 Deselect	Снять выделение
-Select	Выбрать
+Select	Выделить
 Selection	Выделение
 Cancel	Отмена
 Apply	Применить
@@ -298,7 +298,7 @@ Generate Face Deformer	Создать деформатор лица
 Auto Generation of Face Deformer	Автосоздание деформатора лица
 Auto Generation of Deformer	Автосоздание деформаторов
 Remove ArtMesh	Удалить ArtMesh
-Select ArtMesh	Выбрать ArtMesh
+Select ArtMesh	Выделить ArtMesh
 Create ArtMesh	Создать ArtMesh
 Lock ArtMesh	Заблокировать ArtMesh
 ArtPath Brush	Кисть ArtPath
@@ -335,7 +335,7 @@ New view	Новый вид
 Open Scene	Открыть сцену
 Show Canvas Window	Показать окно холста
 Show Bone	Показать кости
-Select Layer	Выбрать слой
+Select Layer	Выделить слой
 Delete Key	Удалить ключ
 Delete all keys	Удалить все ключи
 Parameter Value	Значение параметра
@@ -358,8 +358,8 @@ Show Model Image	Показать изображение модели
 Show Model Images	Показать изображения модели
 Show all	Показать всё
 Delete all	Удалить всё
-Select Object	Выбрать объект
-Select Child Objects	Выбрать дочерние объекты
+Select Object	Выделить объект
+Select Child Objects	Выделить дочерние объекты
 Create new group	Создать группу
 Select a model	Выбрать модель
 Select an audio clip	Выбрать звуковой клип
@@ -450,16 +450,16 @@ Parameter Group Settings	Настройки группы параметров
 Parameter Shortcuts	Горячие клавиши параметров
 Parameter Bookmarks	Закладки параметров
 Default Form	Исходная форма
-Select Default Key	Выбрать ключ по умолчанию
-Select First Key	Выбрать первый ключ
-Select Last Key	Выбрать последний ключ
-Select Next Key	Выбрать следующий ключ
-Select Previous Key	Выбрать предыдущий ключ
+Select Default Key	Выделить ключ по умолчанию
+Select First Key	Выделить первый ключ
+Select Last Key	Выделить последний ключ
+Select Next Key	Выделить следующий ключ
+Select Previous Key	Выделить предыдущий ключ
 Copy Parameter Value	Копировать значение параметра
 Paste Parameter Value	Вставить значение параметра
 Copy ID	Копировать ID
 Copy Name	Копировать имя
-Select Clipping Mask	Выбрать маску отсечения
+Select Clipping Mask	Выделить маску отсечения
 Import Model's Parameters	Импорт параметров модели
 All Model Images	Все изображения модели
 Export Preset	Экспорт пресета

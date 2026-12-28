@@ -13,7 +13,7 @@ import java.awt.Point;
 import java.awt.Rectangle;
 import java.awt.Toolkit;
 import java.awt.Window;
-import java.awt.event.InputEvent;
+import java.awt.geom.Area;
 import java.awt.event.KeyEvent;
 import java.awt.event.MouseEvent;
 import java.awt.event.WindowEvent;
@@ -115,12 +115,11 @@ public final class ReferenceAgent {
 
     private boolean hotkey(KeyEvent event) {
         if (event.getKeyCode() != KeyEvent.VK_F9) return false;
-        int modifiers = InputEvent.CTRL_DOWN_MASK | InputEvent.ALT_DOWN_MASK;
         if (event.getID() == KeyEvent.KEY_RELEASED && hotkeyDown) {
             hotkeyDown = false;
             return true;
         }
-        if (event.getID() != KeyEvent.KEY_PRESSED || event.getModifiersEx() != modifiers) return false;
+        if (event.getID() != KeyEvent.KEY_PRESSED || event.getModifiersEx() != 0) return false;
         if (!hotkeyDown) {
             hotkeyDown = true;
             resetHover();
@@ -260,13 +259,14 @@ public final class ReferenceAgent {
     private void refreshPreview() {
         Set<JLayeredPane> visible = new HashSet<>();
         for (Window window : Window.getWindows()) {
-            if (window.isShowing() && (window instanceof JFrame || window instanceof JDialog)
+            if (window.isShowing() && (window instanceof JFrame || window instanceof JDialog
+                    || window instanceof JWindow && window.getType() == Window.Type.POPUP)
                     && window instanceof RootPaneContainer root) {
                 JLayeredPane pane = root.getLayeredPane();
                 visible.add(pane);
                 PreviewLayer layer = layers.computeIfAbsent(pane, key -> {
                     var created = new PreviewLayer(root.getRootPane());
-                    key.add(created, JLayeredPane.PALETTE_LAYER);
+                    key.add(created, JLayeredPane.DRAG_LAYER);
                     return created;
                 });
                 layer.setBounds(0, 0, pane.getWidth(), pane.getHeight());
@@ -294,12 +294,27 @@ public final class ReferenceAgent {
         }
 
         @Override protected void paintComponent(Graphics graphics) {
+            // Paint frontmost popups first, masking their bounds from lower captions.
+            for (Component child : root.getLayeredPane().getComponentsInLayer(JLayeredPane.POPUP_LAYER)) {
+                if (!child.isShowing()) continue;
+                drawTree(child, graphics);
+                Area remaining = new Area(graphics.getClip() != null ? graphics.getClip() : getVisibleRect());
+                remaining.subtract(new Area(child.getBounds()));
+                graphics.setClip(remaining);
+            }
             if (root.getJMenuBar() != null) drawTree(root.getJMenuBar(), graphics);
             drawTree(root.getContentPane(), graphics);
         }
 
         private void drawTree(Component component, Graphics graphics) {
             if (!component.isShowing()) return;
+            if (component instanceof JList<?> list
+                    && SwingUtilities.getAncestorOfClass(JPopupMenu.class, list) != null) {
+                int last = list.getLastVisibleIndex();
+                for (int i = list.getFirstVisibleIndex(); i >= 0 && i <= last; i++)
+                    drawCaption(list, list.getCellBounds(i, i), asText(list.getModel().getElementAt(i)), graphics);
+                return;
+            }
             if (component instanceof JTabbedPane tabs) {
                 for (int i = 0; i < tabs.getTabCount(); i++)
                     drawCaption(tabs, tabs.getBoundsAt(i), tabs.getTitleAt(i), graphics);
